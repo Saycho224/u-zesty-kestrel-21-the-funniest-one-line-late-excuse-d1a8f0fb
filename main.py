@@ -19,6 +19,7 @@ def main() -> int:
         raise ValueError("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be one line")
+    # MAKEFUN_OUTPUT_DIR lets local runs and the harness share one code path.
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(text, encoding="utf-8")
