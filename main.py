@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write the one-line late excuse to the output directory."""
+"""Write the one-line late excuse to the output directory.
+
+The entry text lives in entry.txt beside this program; it is validated
+against the bounty gate (UTF-8, 1-160 characters, a single line) and
+written unchanged, so every run produces identical bytes.
+"""
 import os
 import sys
 from pathlib import Path
